@@ -565,6 +565,13 @@ ol.pubs em{font-style:italic}
           <p class="project-topics"><strong>Topics:</strong> Controls, Localization, SLAM.</p>
           <div class="project-media-group">
             <figure class="pimg"><img src="images/ekf-slam-map.png" alt="EKF-SLAM map" data-label="EKF-SLAM" onerror="imgFail(this)"></figure>
+            <figure class="media-item">
+              <video autoplay muted loop playsinline disablepictureinpicture preload="auto" aria-label="Webots simulation of the car driving the track with EKF-SLAM">
+                <source src="videos/P4_ekf_slam.mp4" type="video/mp4">
+                Your browser does not support HTML video.
+              </video>
+              <figcaption>EKF-SLAM in Webots (4× speed)</figcaption>
+            </figure>
           </div>
           <p>Implemented Extended Kalman Filter SLAM for simultaneous localization and mapping on a mobile robot in the
             Webots simulator. Built a full state estimation pipeline with prediction and update steps and landmark
@@ -576,6 +583,22 @@ ol.pubs em{font-style:italic}
         <div class="pbody">
           <h3>LQR Trajectory Tracking</h3>
           <p class="project-topics"><strong>Topics:</strong> Controls, LQR, Trajectory tracking.</p>
+          <div class="project-media-group">
+            <figure class="media-item">
+              <video autoplay muted loop playsinline disablepictureinpicture preload="auto" aria-label="Webots simulation of the LQR controller driving the track">
+                <source src="videos/P3_lqr.mp4" type="video/mp4">
+                Your browser does not support HTML video.
+              </video>
+              <figcaption>LQR tracking in Webots (4× speed)</figcaption>
+            </figure>
+            <figure class="media-item">
+              <video autoplay muted loop playsinline disablepictureinpicture preload="auto" aria-label="Webots simulation of LQR with A* replanning around another car">
+                <source src="videos/P3_astar.mp4" type="video/mp4">
+                Your browser does not support HTML video.
+              </video>
+              <figcaption>LQR with A* replanning around a car (2× speed)</figcaption>
+            </figure>
+          </div>
           <p>Designed and tuned Linear Quadratic Regulator controllers for optimal trajectory tracking on mobile robot
             platforms. Derived linearized system dynamics around reference trajectories and computed optimal feedback
             gains via the discrete algebraic Riccati equation for minimum-cost control in Webots.</p>
