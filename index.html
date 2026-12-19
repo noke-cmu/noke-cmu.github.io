@@ -199,6 +199,12 @@ ol.pubs .pa{font-size:.9rem;color:var(--ink)}
 ol.pubs .pv{font-size:.88rem;color:var(--muted)}
 ol.pubs em{font-style:italic}
 
+/* embedded CV */
+.cv-embed{border:1px solid var(--line);background:var(--blue-soft)}
+.cv-embed object{display:block;width:100%;height:min(1100px,85vh)}
+.cv-fallback{padding:1.2rem;color:var(--muted);font-size:.92rem}
+.cv-note{font-size:.82rem;margin-top:.5rem}
+
 /* ---------- Footer ---------- */
 .site-footer{border-top:1px solid var(--line);margin-top:3rem;padding:2.2rem 0}
 .site-footer .inner{max-width:var(--wrap);margin:0 auto;padding:0 1.6rem;display:flex;flex-direction:column;align-items:center;gap:.7rem;text-align:center}
@@ -273,6 +279,7 @@ ol.pubs em{font-style:italic}
       <a class="nav-link" data-page="projects" href="#projects">Projects</a>
       <a class="nav-link" data-page="coursework" href="#coursework">Coursework</a>
       <a class="nav-link" data-page="contact" href="#contact">Contact</a>
+      <a class="nav-link" href="files/Naomi_Oke_CV.pdf" target="_blank" rel="noopener">CV</a>
     </nav>
   </div>
 </header>
@@ -302,6 +309,7 @@ ol.pubs em{font-style:italic}
         <div class="hero-cta">
           <a class="btn" href="#about">About me</a>
           <a class="btn" href="#publications">Publications</a>
+          <a class="btn primary" href="files/Naomi_Oke_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a>
         </div>
       </div>
       <div>
@@ -375,6 +383,8 @@ ol.pubs em{font-style:italic}
   <section class="page" id="experience">
     <div class="page-head">
       <h1 class="title">Experience</h1>
+      <p class="lede">Highlights are below. <a href="#experience" onclick="event.preventDefault();document.getElementById('cv-embed').scrollIntoView({behavior:'smooth'});">See my full CV</a> at the bottom of this page.</p>
+      <div class="hero-cta"><a class="btn primary" href="files/Naomi_Oke_CV.pdf" target="_blank" rel="noopener">Download CV (PDF)</a></div>
     </div>
 
     <h2 class="sec-title">Selected industry and research roles</h2>
@@ -440,6 +450,15 @@ ol.pubs em{font-style:italic}
       <li><div class="tl-when">2022</div><div class="tl-body"><h3>SWE Scholarship Recipient</h3>
         <div class="role-line">Society of Women Engineers</div></div></li>
     </ol>
+
+    <h2 class="sec-title" id="cv-embed">Curriculum vitae</h2>
+    <div class="cv-embed">
+      <object data="files/Naomi_Oke_CV.pdf#view=FitH" type="application/pdf" aria-label="Naomi Oke CV">
+        <p class="cv-fallback">Your browser can't show the CV here.
+          <a href="files/Naomi_Oke_CV.pdf" target="_blank" rel="noopener">Open the CV (PDF)</a>.</p>
+      </object>
+    </div>
+    <p class="cv-note"><a href="files/Naomi_Oke_CV.pdf" target="_blank" rel="noopener">Open in a new tab</a></p>
   </section>
 
   <!-- ===== PUBLICATIONS ===== -->
@@ -999,6 +1018,7 @@ ol.pubs em{font-style:italic}
     </div>
     <ul class="contact-list">
       <li><span class="k">Email</span><span class="v"><a href="mailto:noke@andrew.cmu.edu">noke@andrew.cmu.edu</a></span></li>
+      <li><span class="k">CV</span><span class="v"><a href="files/Naomi_Oke_CV.pdf" target="_blank" rel="noopener">Download CV (PDF)</a></span></li>
       <li><span class="k">LinkedIn</span><span class="v"><a href="https://www.linkedin.com/in/naomi-oke-url/" target="_blank" rel="noopener">naomi-oke-url</a></span></li>
       <li><span class="k">Google Scholar</span><span class="v"><a href="https://scholar.google.com/citations?user=989CEk8AAAAJ&hl=en&oi=ao" target="_blank" rel="noopener">Scholar profile</a></span></li>
       <li><span class="k">Twitter / X</span><span class="v"><a href="https://twitter.com/oke_naomi" target="_blank" rel="noopener">@oke_naomi</a></span></li>
@@ -1012,6 +1032,7 @@ ol.pubs em{font-style:italic}
   <div class="inner">
     <span class="foot-links">
       <a href="mailto:noke@andrew.cmu.edu">Email</a>
+      <a href="files/Naomi_Oke_CV.pdf" target="_blank" rel="noopener">CV</a>
       <a href="https://www.linkedin.com/in/naomi-oke-url/" target="_blank" rel="noopener">LinkedIn</a>
       <a href="https://scholar.google.com/citations?user=989CEk8AAAAJ&hl=en&oi=ao" target="_blank" rel="noopener">Scholar</a>
       <a href="https://twitter.com/oke_naomi" target="_blank" rel="noopener">Twitter</a>
