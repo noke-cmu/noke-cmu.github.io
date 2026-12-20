@@ -201,8 +201,11 @@ ol.pubs em{font-style:italic}
 
 /* embedded CV */
 #cv-embed{scroll-margin-top:5rem}
-.cv-pages{display:grid;gap:1rem;max-width:820px}
-.cv-pages canvas{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);box-shadow:0 4px 16px rgba(30,30,60,.08)}
+.cv-pages{border:1px solid var(--line);background:#525659;height:min(1100px,85vh);overflow:auto;-webkit-overflow-scrolling:touch}
+.cv-pages object{display:block;width:100%;height:100%;border:0}
+.cv-pages.canvases{display:grid;gap:.8rem;align-content:start;padding:.8rem}
+.cv-pages canvas{display:block;width:100%;height:auto;background:#fff}
+.cv-pages .cv-fallback{background:#fff}
 .cv-fallback{padding:1.2rem;color:var(--muted);font-size:.92rem}
 .cv-note{font-size:.82rem;margin-top:.5rem}
 
@@ -378,6 +381,7 @@ ol.pubs em{font-style:italic}
   <section class="page" id="experience">
     <div class="page-head">
       <h1 class="title">Experience</h1>
+      <p class="lede">Download my full CV at the bottom of this page.</p>
     </div>
 
     <h2 class="sec-title">Selected industry and research roles</h2>
@@ -1065,6 +1069,13 @@ ol.pubs em{font-style:italic}
     if(cvDone||(location.hash||'').slice(1)!=='experience') return;
     cvDone=true;
     var box=document.getElementById('cv-pages'), url='files/Naomi_Oke_CV.pdf';
+    // Browsers with a built-in PDF viewer get it (scrolling, zoom, download and print buttons)
+    if(navigator.pdfViewerEnabled){
+      box.innerHTML='<object data="'+url+'#view=FitH" type="application/pdf" aria-label="Naomi Oke CV">'+box.innerHTML+'</object>';
+      return;
+    }
+    // Others (most phones) get the pages drawn with PDF.js in the same scrolling box
+    box.classList.add('canvases');
     var s=document.createElement('script');
     s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
     s.onerror=function(){cvDone=false;};
@@ -1072,7 +1083,7 @@ ol.pubs em{font-style:italic}
       var lib=window.pdfjsLib;
       lib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
       lib.getDocument(url).promise.then(function(pdf){
-        var w=Math.max(320,box.clientWidth||820), dpr=Math.min(window.devicePixelRatio||1,2), chain=Promise.resolve();
+        var w=Math.max(280,(box.clientWidth||820)-26), dpr=Math.min(window.devicePixelRatio||1,2), chain=Promise.resolve();
         box.innerHTML='';
         for(var n=1;n<=pdf.numPages;n++) (function(n){
           chain=chain.then(function(){ return pdf.getPage(n); }).then(function(page){
